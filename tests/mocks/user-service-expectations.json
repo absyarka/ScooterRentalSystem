@@ -1,0 +1,56 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/users/.*"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "email": "test@example.com",
+        "has_subscription": false,
+        "trusted": true,
+        "balance": 1000
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/users/with-subscription"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae8",
+        "email": "premium@example.com",
+        "has_subscription": true,
+        "trusted": true,
+        "balance": 5000
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/users/not-found"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "error": "User not found"
+      }
+    }
+  }
+]
+

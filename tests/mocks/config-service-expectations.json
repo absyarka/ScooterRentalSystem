@@ -1,0 +1,62 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/config"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "price_coeff_settings": {
+          "surge": 2,
+          "low_charge_discount": 0.75
+        },
+        "operational_settings": {
+          "max_ride_duration_minutes": 120,
+          "min_battery_for_rent": 20,
+          "offer_expiration_minutes": 1
+        }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/config/no-surge"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "price_coeff_settings": {
+          "surge": 1,
+          "low_charge_discount": 1.0
+        }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/config/high-surge"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "price_coeff_settings": {
+          "surge": 3,
+          "low_charge_discount": 0.5
+        }
+      }
+    }
+  }
+]
+

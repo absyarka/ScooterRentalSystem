@@ -1,0 +1,58 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/scooters/.*"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "zone_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "charge": 80,
+        "status": "available",
+        "location": {
+          "latitude": 55.7558,
+          "longitude": 37.6173
+        }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/scooters/low-battery"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "zone_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "charge": 15,
+        "status": "available"
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/scooters/not-found"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "error": "Scooter not found"
+      }
+    }
+  }
+]
+

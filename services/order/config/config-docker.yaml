@@ -1,0 +1,28 @@
+service:
+  host: 0.0.0.0
+  port: 8081
+  pport: 8091
+  env: docker
+
+postgres:
+  host: postgres
+  port: 5432
+  user: postgres
+  password: postgres
+  db: scooter_db
+
+scooters:
+  addr: http://host.docker.internal:3629
+
+user:
+  addr: http://host.docker.internal:3629
+
+payment:
+  addr: http://host.docker.internal:3629
+
+config:
+  addr: http://host.docker.internal:3629
+
+zone:
+  addr: http://host.docker.internal:3629
+

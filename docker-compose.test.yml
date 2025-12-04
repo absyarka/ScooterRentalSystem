@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  postgres-test:
+    image: postgres:15-alpine
+    container_name: scooter-rental-test-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: testdb
+    ports:
+      - "5433:5432"  # Используем другой порт, чтобы не конфликтовать с основной БД
+    volumes:
+      - postgres-test-data:/var/lib/postgresql/data
+      - ./services/order/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - test-network
+
+  # Мок-сервисы для тестирования
+  mock-scooter-service:
+    image: mockserver/mockserver:latest
+    container_name: mock-scooter-service
+    ports:
+      - "1080:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/scooter-service-expectations.json
+    volumes:
+      - ./tests/mocks:/config
+    networks:
+      - test-network
+
+  mock-user-service:
+    image: mockserver/mockserver:latest
+    container_name: mock-user-service
+    ports:
+      - "1081:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/user-service-expectations.json
+    volumes:
+      - ./tests/mocks:/config
+    networks:
+      - test-network
+
+  mock-zone-service:
+    image: mockserver/mockserver:latest
+    container_name: mock-zone-service
+    ports:
+      - "1082:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/zone-service-expectations.json
+    volumes:
+      - ./tests/mocks:/config
+    networks:
+      - test-network
+
+  mock-config-service:
+    image: mockserver/mockserver:latest
+    container_name: mock-config-service
+    ports:
+      - "1083:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/config-service-expectations.json
+    volumes:
+      - ./tests/mocks:/config
+    networks:
+      - test-network
+
+  # Опционально: Redis для тестирования кеширования
+  redis-test:
+    image: redis:7-alpine
+    container_name: scooter-rental-test-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - test-network
+
+volumes:
+  postgres-test-data:
+    driver: local
+
+networks:
+  test-network:
+    driver: bridge
+
